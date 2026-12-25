@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chinh Phục Tiếng Anh 12 - Ôn Tập Học Kì I</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0e7ff 100%);
+            min-height: 100vh;
+            min-height: 100dvh;
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+        }
+        .option-btn {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            touch-action: manipulation;
+        }
+        @media (hover: hover) {
+            .option-btn:hover:not(:disabled) {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+            }
+        }
+        .option-btn:active:not(:disabled) {
+            transform: scale(0.985);
+        }
+        .fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-blue-200 selection:text-blue-900 pb-20 sm:pb-10">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="goHome()">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center text-white font-extrabold text-xl shadow-md">
+                    🇬🇧
+                </div>
+                <div>
+                    <h1 class="font-bold text-slate-900 text-base sm:text-lg leading-tight">Chinh Phục Tiếng Anh 12</h1>
+                    <p class="text-xs text-slate-500 font-medium">K12 – End-of-Term Test Revision</p>
+                </div>
+            </div>
+            <button id="homeBtn" onclick="goHome()" class="hidden px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition flex items-center gap-1.5">
+                <span>🏠</span> <span class="hidden sm:inline">Trang chủ</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-8">
+
+        <!-- HOME SCREEN -->
+        <section id="homeScreen" class="fade-in space-y-6 sm:space-y-8">
+            <div class="text-center max-w-2xl mx-auto space-y-3">
+                <span class="inline-block px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-bold tracking-wide uppercase">
+                    Ôn thi trắc nghiệm tương tác
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+                    Chọn Phần Luyện Tập
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base">
+                    Tổng hợp đầy đủ câu hỏi trắc nghiệm từ đề cương Tiếng Anh 12: <strong>Vocabulary, Grammar, Sentence Arrangement & Reading</strong>.
+                </p>
+            </div>
+
+            <!-- Options Bar -->
+            <div class="flex flex-wrap items-center justify-center gap-4 glass-card p-3 rounded-2xl max-w-lg mx-auto shadow-sm">
+                <label class="flex items-center gap-2 cursor-pointer text-sm font-medium text-slate-700 select-none">
+                    <input type="checkbox" id="shuffleToggle" class="w-4 h-4 text-blue-600 rounded border-slate-300 focus:ring-blue-500">
+                    <span>🔀 Trộn ngẫu nhiên câu hỏi</span>
+                </label>
+            </div>
+
+            <!-- Topic Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                <!-- All / Mixed Mode -->
+                <div onclick="startQuiz('all')" class="md:col-span-2 group cursor-pointer glass-card rounded-3xl p-6 sm:p-8 shadow-md hover:shadow-xl transition border-2 border-blue-500/30 hover:border-blue-500 relative overflow-hidden">
+                    <div class="absolute -right-10 -top-10 w-40 h-40 bg-blue-500/10 rounded-full blur-2xl group-hover:bg-blue-500/20 transition"></div>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative z-10">
+                        <div class="space-y-2">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs font-bold shadow-sm">
+                                <span>🔥 CHẾ ĐỘ ÔN CHUNG</span>
+                            </div>
+                            <h3 class="text-2xl font-extrabold text-slate-900">Tất cả <span id="totalAllCount">0</span> câu hỏi (Tổng hợp)</h3>
+                            <p class="text-slate-600 text-sm max-w-xl">Làm toàn bộ đề cương từ Vocabulary, Grammar, Arrangement đến Reading để kiểm tra độ sẵn sàng!</p>
+                        </div>
+                        <button class="shrink-0 px-6 py-3 rounded-xl bg-blue-600 group-hover:bg-blue-700 text-white font-bold shadow-lg shadow-blue-200 transition">
+                            Bắt đầu ngay →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Vocabulary -->
+                <div onclick="startQuiz('vocab')" class="group cursor-pointer glass-card rounded-3xl p-6 shadow-sm hover:shadow-lg transition border border-slate-200 hover:border-emerald-400">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl">📚</div>
+                        <span id="count-vocab" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold">0 câu</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-1.5 group-hover:text-emerald-600 transition">A. Vocabulary (Unit 1 – Unit 5)</h3>
+                    <p class="text-slate-500 text-sm mb-4">Life stories, Multicultural world, Green living, Urbanisation, The world of work.</p>
+                    <div class="text-xs font-semibold text-emerald-600 flex items-center gap-1">Luyện tập phần này <span>→</span></div>
+                </div>
+
+                <!-- Grammar -->
+                <div onclick="startQuiz('grammar')" class="group cursor-pointer glass-card rounded-3xl p-6 shadow-sm hover:shadow-lg transition border border-slate-200 hover:border-violet-400">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 rounded-2xl bg-violet-100 text-violet-600 flex items-center justify-center text-2xl">⚙️</div>
+                        <span id="count-grammar" class="px-2.5 py-1 rounded-lg bg-violet-50 text-violet-700 text-xs font-bold">0 câu</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-1.5 group-hover:text-violet-600 transition">B. Grammar (Ngữ pháp)</h3>
+                    <p class="text-slate-500 text-sm mb-4">Past Simple & Continuous, Articles, Present Perfect, Double Comparatives.</p>
+                    <div class="text-xs font-semibold text-violet-600 flex items-center gap-1">Luyện tập phần này <span>→</span></div>
+                </div>
+
+                <!-- Writing: Sentence Arrangement -->
+                <div onclick="startQuiz('writing')" class="group cursor-pointer glass-card rounded-3xl p-6 shadow-sm hover:shadow-lg transition border border-slate-200 hover:border-amber-400">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl">✍️</div>
+                        <span id="count-writing" class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 text-xs font-bold">0 câu</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-1.5 group-hover:text-amber-600 transition">C. Sentence Arrangement</h3>
+                    <p class="text-slate-500 text-sm mb-4">Sắp xếp đoạn hội thoại (Conversations), thư (Letters) & đoạn văn (Paragraphs).</p>
+                    <div class="text-xs font-semibold text-amber-600 flex items-center gap-1">Luyện tập phần này <span>→</span></div>
+                </div>
+
+                <!-- Reading -->
+                <div onclick="startQuiz('reading')" class="group cursor-pointer glass-card rounded-3xl p-6 shadow-sm hover:shadow-lg transition border border-slate-200 hover:border-rose-400">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl">📰</div>
+                        <span id="count-reading" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 text-xs font-bold">0 câu</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-1.5 group-hover:text-rose-600 transition">D. Reading (Đọc điền từ)</h3>
+                    <p class="text-slate-500 text-sm mb-4">Office Assistant & Digital Wellness Coordinator (có kèm đoạn văn tham khảo).</p>
+                    <div class="text-xs font-semibold text-rose-600 flex items-center gap-1">Luyện tập phần này <span>→</span></div>
+                </div>
+
+                <!-- Sentence Transformation -->
+                <div onclick="startQuiz('transform')" class="md:col-span-2 group cursor-pointer glass-card rounded-3xl p-6 shadow-sm hover:shadow-lg transition border border-slate-200 hover:border-cyan-400">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 shrink-0 rounded-2xl bg-cyan-100 text-cyan-600 flex items-center justify-center text-2xl">🔄</div>
+                            <div>
+                                <div class="flex items-center gap-2 mb-1">
+                                    <h3 class="text-lg font-bold text-slate-900 group-hover:text-cyan-600 transition">E. Sentence Transformation (Viết lại câu trắc nghiệm)</h3>
+                                    <span id="count-transform" class="px-2.5 py-0.5 rounded-lg bg-cyan-50 text-cyan-700 text-xs font-bold">0 câu</span>
+                                </div>
+                                <p class="text-slate-500 text-sm">Ex1: Relative pronouns (which), Ex2: Present perfect & Past simple, Ex3: Compound & Complex sentences.</p>
+                            </div>
+                        </div>
+                        <div class="text-xs font-semibold text-cyan-600 shrink-0 flex items-center gap-1">Luyện tập phần này <span>→</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- QUIZ SCREEN -->
+        <section id="quizScreen" class="hidden fade-in space-y-4 sm:space-y-5">
+            <!-- Top Info Bar -->
+            <div class="glass-card rounded-2xl p-3.5 sm:p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
+                <div>
+                    <div id="quizTopicBadge" class="text-[11px] sm:text-xs font-bold text-blue-600 uppercase tracking-wider mb-0.5 line-clamp-1">Chủ đề</div>
+                    <div class="text-xs sm:text-sm font-semibold text-slate-700 flex flex-wrap items-center gap-x-2 gap-y-1">
+                        <span>Câu <span id="currentIndexDisplay" class="text-slate-900 font-bold">1</span>/<span id="totalQuestionsDisplay">0</span></span>
+                        <span class="text-slate-300">|</span>
+                        <span>Đúng: <span id="scoreDisplay" class="text-emerald-600 font-bold">0</span></span>
+                        <span class="text-slate-300">|</span>
+                        <span>Sai: <span id="wrongDisplay" class="text-rose-600 font-bold">0</span></span>
+                    </div>
+                </div>
+                <div class="w-full sm:w-48 bg-slate-200 rounded-full h-2 sm:h-2.5 overflow-hidden">
+                    <div id="progressBar" class="bg-gradient-to-r from-blue-500 to-indigo-500 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div id="questionCard" class="glass-card rounded-3xl p-4 sm:p-8 shadow-md space-y-4 sm:space-y-6 select-none sm:select-text">
+                <div class="space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span id="qNumberBadge" class="shrink-0 px-3 py-1 rounded-xl bg-blue-100 text-blue-800 font-bold text-xs sm:text-sm">Câu 1</span>
+                            <span id="qSubTag" class="px-2.5 py-1 rounded-xl bg-slate-100 text-slate-600 font-semibold text-xs"></span>
+                        </div>
+                        <span class="sm:hidden text-[11px] text-slate-400 font-medium">👈 Vuốt ngang chuyển câu 👉</span>
+                    </div>
+
+                    <!-- Reading Passage Box (hidden if not applicable) -->
+                    <div id="passageBox" class="hidden rounded-2xl bg-slate-50 border border-slate-200 p-4 text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line max-h-60 overflow-y-auto custom-scrollbar"></div>
+
+                    <h2 id="questionText" class="text-base sm:text-xl font-bold text-slate-900 leading-relaxed whitespace-pre-line">
+                        Nội dung câu hỏi sẽ hiển thị ở đây...
+                    </h2>
+                </div>
+
+                <!-- Options Container -->
+                <div id="optionsContainer" class="grid grid-cols-1 gap-2.5 sm:gap-3">
+                    <!-- Buttons injected by JS -->
+                </div>
+
+                <!-- Feedback Message -->
+                <div id="feedbackBox" class="hidden rounded-2xl p-3.5 sm:p-4 text-xs sm:text-sm font-medium border"></div>
+
+                <!-- Desktop Navigation Buttons -->
+                <div class="hidden sm:flex items-center justify-between pt-4 border-t border-slate-100">
+                    <button id="prevBtn" onclick="prevQuestion()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 text-slate-700 font-semibold text-sm transition flex items-center gap-1.5">
+                        <span>← Câu trước</span>
+                        <kbd class="hidden lg:inline-block px-1.5 py-0.5 text-[10px] bg-white rounded border border-slate-300 text-slate-500">←</kbd>
+                    </button>
+                    <div class="hidden lg:block text-xs text-slate-400">
+                        Mẹo: Dùng phím <kbd class="px-1.5 py-0.5 bg-slate-100 rounded border border-slate-200">A B C D</kbd> hoặc <kbd class="px-1.5 py-0.5 bg-slate-100 rounded border border-slate-200">1 2 3 4</kbd> để chọn nhanh
+                    </div>
+                    <button id="nextBtn" onclick="nextQuestion()" class="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md shadow-blue-200 transition flex items-center gap-1.5">
+                        <span>Câu tiếp theo →</span>
+                        <kbd class="hidden lg:inline-block px-1.5 py-0.5 text-[10px] bg-blue-500 rounded border border-blue-400 text-blue-100">→</kbd>
+                    </button>
+                    <button id="finishBtn" onclick="showResults()" class="hidden px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md shadow-emerald-200 transition">
+                        Xem kết quả ✓
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick Question Palette -->
+            <div class="glass-card rounded-2xl p-3.5 sm:p-4 shadow-sm">
+                <div class="flex items-center justify-between mb-2.5 sm:mb-3">
+                    <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Bảng câu hỏi nhanh</span>
+                    <button onclick="showResults()" class="text-xs font-bold text-emerald-600 hover:text-emerald-700 underline">Nộp bài & Xem điểm</button>
+                </div>
+                <div id="questionPalette" class="grid grid-cols-7 sm:flex sm:flex-wrap gap-1.5 max-h-44 overflow-y-auto custom-scrollbar pr-1">
+                    <!-- Dots injected by JS -->
+                </div>
+            </div>
+
+            <!-- Mobile Fixed Bottom Navigation Bar -->
+            <div class="sm:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 px-3 py-2.5 flex items-center justify-between gap-2 shadow-[0_-4px_12px_rgba(0,0,0,0.05)]">
+                <button id="mobilePrevBtn" onclick="prevQuestion()" class="flex-1 py-3 rounded-xl bg-slate-100 active:bg-slate-200 disabled:opacity-40 text-slate-700 font-bold text-sm transition">
+                    ← Trước
+                </button>
+                <button id="mobileNextBtn" onclick="nextQuestion()" class="flex-[1.5] py-3 rounded-xl bg-blue-600 active:bg-blue-700 text-white font-bold text-sm shadow-sm transition">
+                    Tiếp theo →
+                </button>
+                <button id="mobileFinishBtn" onclick="showResults()" class="hidden flex-[1.5] py-3 rounded-xl bg-emerald-600 active:bg-emerald-700 text-white font-bold text-sm shadow-sm transition">
+                    Xem kết quả ✓
+                </button>
+            </div>
+        </section>
+
+        <!-- RESULT SCREEN -->
+        <section id="resultScreen" class="hidden fade-in max-w-2xl mx-auto">
+            <div class="glass-card rounded-3xl p-8 text-center shadow-lg space-y-6">
+                <div id="resultEmoji" class="text-6xl">🎉</div>
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Hoàn Thành Bài Ôn Tập!</h2>
+                    <p id="resultMessage" class="text-slate-600 mt-1 text-sm sm:text-base">Bạn đã làm rất tốt!</p>
+                </div>
+
+                <div class="grid grid-cols-3 gap-4 py-4">
+                    <div class="bg-emerald-50 rounded-2xl p-4 border border-emerald-100">
+                        <div class="text-2xl sm:text-3xl font-extrabold text-emerald-600" id="resCorrect">0</div>
+                        <div class="text-xs font-semibold text-emerald-700 mt-1">Câu đúng</div>
+                    </div>
+                    <div class="bg-rose-50 rounded-2xl p-4 border border-rose-100">
+                        <div class="text-2xl sm:text-3xl font-extrabold text-rose-600" id="resWrong">0</div>
+                        <div class="text-xs font-semibold text-rose-700 mt-1">Câu sai</div>
+                    </div>
+                    <div class="bg-blue-50 rounded-2xl p-4 border border-blue-100">
+                        <div class="text-2xl sm:text-3xl font-extrabold text-blue-600" id="resPercent">0%</div>
+                        <div class="text-xs font-semibold text-blue-700 mt-1">Chính xác</div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                    <button onclick="retryWrong()" id="retryWrongBtn" class="hidden px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow-md transition">
+                        🔄 Làm lại các câu sai
+                    </button>
+                    <button onclick="restartCurrentQuiz()" class="px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md transition">
+                        🔁 Chơi lại phần này
+                    </button>
+                    <button onclick="goHome()" class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+                        🏠 Về trang chủ
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // READING PASSAGES
+        const passageOffice = `JOB ADVERTISEMENT: OFFICE ASSISTANT!
+We are searching for a dedicated and (1) ________ office assistant to join our team. You will have the opportunity to grow and learn in a(n) (2) ________ where your ideas and contributions will be valued. The candidate (3) ________ in a fast-paced setting will assist with scheduling, answering calls, and client support. You will also have some downtime, so you can even (4) ________ a nap during longer breaks! To apply, simply fill in an application form and send it (5) ________ our HR department. We offer a great work-life balance and a chance to grow with our team. Don't hesitate (6) ________ and join our dynamic company culture!
+Contact Us: Email your application to hr@company.com or call us at (+84) 963 490 883 for more information.`;
+
+        const passageWellness = `DIGITAL WELLNESS COORDINATOR!
+Are you passionate about technology and wellness? We're looking for a Digital Wellness Coordinator to join our (1) ________ team and help us navigate the intersection of health, technology, and work-life balance. This cutting-edge role focuses on ensuring that our employees' digital environments promote well-being while (2) ________ productivity.
+In this role, you will:
+• Organize (3) ________ on topics like digital detox, mindfulness apps, and healthy screen time habits.
+• Collaborate (4) ________ HR to create a culture of digital health, including promoting mental breaks, virtual social events, and mindfulness techniques.
+• Stay updated on the latest trends in digital wellness tools and technologies, (5) ________ the company stay ahead in fostering a healthier work environment.
+What We Offer:
+• The chance to (6) ________ an impact on work culture and wellness practices.
+• Access to cutting-edge digital wellness tools and training.`;
+
+        // FULL QUESTIONS DATABASE
+        const allQuestions = [
+            // --- A. VOCABULARY ---
+            // Unit 1: Life Stories We Admire
+            { topic: 'vocab', sub: 'Unit 1: Life Stories', q: 'Ms. Trang ________ her time and energy to giving free English lessons for poor children.', options: ['A. admires', 'B. devotes', 'C. diagnoses', 'D. attends'], ans: 1 },
+            { topic: 'vocab', sub: 'Unit 1: Life Stories', q: 'He gave us a thrilling ________ of his experiences on the battlefield.', options: ['A. rule', 'B. biography', 'C. account', 'D. blockbuster'], ans: 2 },
+            { topic: 'vocab', sub: 'Unit 1: Life Stories', q: 'His ________ parents passed away in a tragic accident.', options: ['A. biological', 'B. ambitious', 'C. cutting-edge', 'D. creative'], ans: 0 },
+            { topic: 'vocab', sub: 'Unit 1: Life Stories', q: 'At the age of 30, she was ________ with a rare form of breast cancer.', options: ['A. dedicated', 'B. admired', 'C. volunteered', 'D. diagnosed'], ans: 3 },
+            { topic: 'vocab', sub: 'Unit 1: Life Stories', q: 'Many Vietnamese young men volunteered to join the army during the ________ war against France.', options: ['A. resistance', 'B. biography', 'C. account', 'D. experience'], ans: 0 },
+            { topic: 'vocab', sub: 'Unit 1: Life Stories', q: 'General Vo Nguyen Giap is widely ________ for his brilliant military strategies during the resistance wars.', options: ['A. diagnosed', 'B. admired', 'C. resigned', 'D. adopted'], ans: 1 },
+            { topic: 'vocab', sub: 'Unit 1: Life Stories', q: 'Steve Jobs decided to ________ of college because he felt he wasn’t getting much value from his classes.', options: ['A. drop out', 'B. pass away', 'C. carry out', 'D. bond with'], ans: 0 },
+            // Unit 2: A Multicultural World
+            { topic: 'vocab', sub: 'Unit 2: Multicultural World', q: 'This festival aims to strengthen local people’s sense of ________.', options: ['A. specialty', 'B. anxiety', 'C. identity', 'D. cuisine'], ans: 2 },
+            { topic: 'vocab', sub: 'Unit 2: Multicultural World', q: 'Leaving home for the first time to work in a new country was a big ________ to me.', options: ['A. lifestyle', 'B. bamboo dancing', 'C. tug of war', 'D. culture shock'], ans: 3 },
+            { topic: 'vocab', sub: 'Unit 2: Multicultural World', q: 'We now can stay ________ with family, friends and colleagues via the Internet.', options: ['A. staple', 'B. extracurricular', 'C. delicious', 'D. connected'], ans: 3 },
+            { topic: 'vocab', sub: 'Unit 2: Multicultural World', q: 'This restaurant boasts a wide range of traditional Vietnamese ________.', options: ['A. cuisines', 'B. trends', 'C. mysteries', 'D. origins'], ans: 0 },
+            { topic: 'vocab', sub: 'Unit 2: Multicultural World', q: 'The growing ________ of fast food goes hand in hand with several health problems.', options: ['A. trend', 'B. popularity', 'C. festivity', 'D. origin'], ans: 1 },
+            { topic: 'vocab', sub: 'Unit 2: Multicultural World', q: 'Pho and banh mi are among the most famous ________ of Vietnamese cuisine.', options: ['A. identities', 'B. specialities', 'C. trends', 'D. anxieties'], ans: 1 },
+            { topic: 'vocab', sub: 'Unit 2: Multicultural World', q: 'Festivals and street performances add a sense of ________ to the city during the holiday season.', options: ['A. confusion', 'B. origin', 'C. festivity', 'D. anxiety'], ans: 2 },
+            { topic: 'vocab', sub: 'Unit 2: Multicultural World', q: 'Modern cities are becoming increasingly ________, with people from many different backgrounds living together.', options: ['A. multicultural', 'B. staple', 'C. confused', 'D. anxious'], ans: 0 },
+            // Unit 3: Green Living
+            { topic: 'vocab', sub: 'Unit 3: Green Living', q: 'Different kinds of waste are dumped in ________ sites.', options: ['A. landfill', 'B. leftover', 'C. resource', 'D. footprint'], ans: 0 },
+            { topic: 'vocab', sub: 'Unit 3: Green Living', q: 'Leaving the tap running while washing the dishes is purely a ________ of clean water.', options: ['A. awareness', 'B. waste', 'C. pile', 'D. packaging'], ans: 1 },
+            { topic: 'vocab', sub: 'Unit 3: Green Living', q: 'We organised a community event to ________ the polluted beaches.', options: ['A. get rid of', 'B. go green', 'C. rinse out', 'D. clean up'], ans: 3 },
+            { topic: 'vocab', sub: 'Unit 3: Green Living', q: 'By taking fewer flights, we can help to reduce ________ significantly.', options: ['A. cardboard', 'B. leftover', 'C. fruit peel', 'D. carbon footprint'], ans: 3 },
+            { topic: 'vocab', sub: 'Unit 3: Green Living', q: 'Plastic bags ________ very slowly, which poses a threat to the ecosystem.', options: ['A. release', 'B. reuse', 'C. decompose', 'D. recycle'], ans: 2 },
+            { topic: 'vocab', sub: 'Unit 3: Green Living', q: 'Protecting the environment is crucial for a more ________ future.', options: ['A. sustainable', 'B. reusable', 'C. single-use', 'D. recyclable'], ans: 0 },
+            { topic: 'vocab', sub: 'Unit 3: Green Living', q: 'We can use leftovers to make simple ________ to enrich the soil.', options: ['A. waste', 'B. container', 'C. compost', 'D. layer'], ans: 2 },
+            { topic: 'vocab', sub: 'Unit 3: Green Living', q: 'The ocean was ________ as a result of a recent oil spill.', options: ['A. sorted', 'B. decomposed', 'C. recycled', 'D. contaminated'], ans: 3 },
+            // Unit 4: Urbanisation
+            { topic: 'vocab', sub: 'Unit 4: Urbanisation', q: 'The government has been trying to address the problem of youth ________.', options: ['A. infrastructure', 'B. resident', 'C. unemployment', 'D. sanitation'], ans: 2 },
+            { topic: 'vocab', sub: 'Unit 4: Urbanisation', q: 'There is an urgent need to ________ the city’s leisure and sport facilities.', options: ['A. fluctuate', 'B. upgrade', 'C. seek', 'D. afford'], ans: 1 },
+            { topic: 'vocab', sub: 'Unit 4: Urbanisation', q: '________ office buildings have mushroomed in recent years as a result of urbanisation.', options: ['A. Urban', 'B. Convenient', 'C. High-rise', 'D. Colonial'], ans: 2 },
+            { topic: 'vocab', sub: 'Unit 4: Urbanisation', q: 'Residents on low incomes struggle to find ________ housing in urban areas.', options: ['A. gradual', 'B. affordable', 'C. crowded', 'D. sharp'], ans: 1 },
+            { topic: 'vocab', sub: 'Unit 4: Urbanisation', q: 'City dwellers prefer to travel by bus and train because the public transport system in the city is ________.', options: ['A. colonial', 'B. crowded', 'C. urban', 'D. reliable'], ans: 3 },
+            { topic: 'vocab', sub: 'Unit 4: Urbanisation', q: 'During the ________, the main streets are crowded with commuters trying to get to the office on time.', options: ['A. rush hour', 'B. convenience store', 'C. urbanisation', 'D. density'], ans: 0 },
+            { topic: 'vocab', sub: 'Unit 4: Urbanisation', q: 'Rapid ________ has put heavy pressure on public transport and electricity in many big cities.', options: ['A. urbanisation', 'B. infrastructure', 'C. unemployment', 'D. leisure'], ans: 0 },
+            { topic: 'vocab', sub: 'Unit 4: Urbanisation', q: 'Many young people move to major cities to ________ better job opportunities.', options: ['A. expand', 'B. seek', 'C. afford', 'D. decline'], ans: 1 },
+            // Unit 5: The World of Work
+            { topic: 'vocab', sub: 'Unit 5: World of Work', q: 'Working the night ________ at the hospital can be very tiring for some nurses.', options: ['A. overtime', 'B. shift', 'C. bonus', 'D. qualification'], ans: 1 },
+            { topic: 'vocab', sub: 'Unit 5: World of Work', q: 'There’s still a ________ for a customer service representative at the car repair shop.', options: ['A. responsibility', 'B. review', 'C. wage', 'D. vacancy'], ans: 3 },
+            { topic: 'vocab', sub: 'Unit 5: World of Work', q: 'Recent recruits will undergo ________ training to acquaint themselves with company procedures.', options: ['A. well-paid', 'B. rewarding', 'C. on-the-job', 'D. challenging'], ans: 2 },
+            { topic: 'vocab', sub: 'Unit 5: World of Work', q: 'Due to the increased demand, employees had to work ________ to meet the deadlines.', options: ['A. qualification', 'B. vacancy', 'C. overtime', 'D. shift'], ans: 2 },
+            { topic: 'vocab', sub: 'Unit 5: World of Work', q: 'Sarah prefers to find a(n) ________ job with a stable income.', options: ['A. nine-to-five', 'B. on-the-job', 'C. ill-paid', 'D. tiring'], ans: 0 },
+            { topic: 'vocab', sub: 'Unit 5: World of Work', q: 'Those who have exceptional performance throughout the year will be awarded a year-end ________.', options: ['A. overtime', 'B. bonus', 'C. duty', 'D. qualification'], ans: 1 },
+            { topic: 'vocab', sub: 'Unit 5: World of Work', q: 'Candidates must have necessary ________ and at least two years of experience working as a sales representative.', options: ['A. vacancies', 'B. shifts', 'C. reviews', 'D. qualifications'], ans: 3 },
+
+            // --- B. GRAMMAR ---
+            // Past Simple & Past Continuous
+            { topic: 'grammar', sub: 'Past Simple & Continuous', q: 'We ________ a documentary about war heroes at 8.30 P.M. last Friday.', options: ['A. watched', 'B. have watched', 'C. were watching', 'D. are watching'], ans: 2 },
+            { topic: 'grammar', sub: 'Past Simple & Continuous', q: 'I was reading an online article about General Vo Nguyen Giap when my friend ________.', options: ['A. calls', 'B. is calling', 'C. has called', 'D. called'], ans: 3 },
+            { topic: 'grammar', sub: 'Past Simple & Continuous', q: 'The phonograph ________ by Thomas Edison while he ________ on the telephone repeater.', options: ['A. invented - worked', 'B. was invented - was working', 'C. was invented - worked', 'D. was inventing - was working'], ans: 1 },
+            { topic: 'grammar', sub: 'Past Simple & Continuous', q: 'Ernest Hemingway, who was a well-known American novelist, ________ the Nobel Prize for Literature in 1954.', options: ['A. winning', 'B. was winning', 'C. won', 'D. has won'], ans: 2 },
+            { topic: 'grammar', sub: 'Past Simple & Continuous', q: 'At this time last Sunday, we ________ along the coast of Ha Long.', options: ['A. drove', 'B. were driving', 'C. had driven', 'D. drive'], ans: 1 },
+            { topic: 'grammar', sub: 'Past Simple & Continuous', q: 'I ________ the instructions carefully, so I ________ any mistakes in the test.', options: ['A. was reading / didn’t make', 'B. read / wasn’t making', 'C. was reading / wasn’t making', 'D. read / didn’t make'], ans: 3 },
+            { topic: 'grammar', sub: 'Past Simple & Continuous', q: 'While the lecturer ________ the new theory, several students ________ notes.', options: ['A. explained / took', 'B. was explaining / took', 'C. was explaining / were taking', 'D. explained / were taking'], ans: 2 },
+            { topic: 'grammar', sub: 'Past Simple & Continuous', q: 'The power suddenly ________ out while we ________ an online mock test.', options: ['A. went / were taking', 'B. was going / took', 'C. went / took', 'D. was going / were taking'], ans: 0 },
+            { topic: 'grammar', sub: 'Past Simple & Continuous', q: 'When Tien ________ some photos of the wildlife reserve, it started to rain heavily.', options: ['A. has taken', 'B. was taking', 'C. would take', 'D. is taking'], ans: 1 },
+            { topic: 'grammar', sub: 'Past Simple & Continuous', q: 'I ________ about him when suddenly he came in.', options: ['A. talk', 'B. talked', 'C. am talking', 'D. was talking'], ans: 3 },
+            // Articles
+            { topic: 'grammar', sub: 'Articles', q: 'They discussed ________ globalization of traditions and its impact on local identity.', options: ['A. a', 'B. an', 'C. the', 'D. Ø'], ans: 2 },
+            { topic: 'grammar', sub: 'Articles', q: 'The reflection of multicultural values can be seen in food, art, and fashion around ________ world.', options: ['A. a', 'B. an', 'C. the', 'D. Ø'], ans: 2 },
+            { topic: 'grammar', sub: 'Articles', q: '________ cultural festival attracted thousands of visitors from around the world.', options: ['A. A', 'B. An', 'C. The', 'D. Ø'], ans: 0 },
+            { topic: 'grammar', sub: 'Articles', q: 'Students had ________ opportunity to experience traditional bamboo dancing during ________ workshop.', options: ['A. a - the', 'B. an - the', 'C. the - the', 'D. Ø - Ø'], ans: 1 },
+            { topic: 'grammar', sub: 'Articles', q: 'Sharing food is ________ custom that brings people closer in multicultural events.', options: ['A. a', 'B. an', 'C. the', 'D. Ø'], ans: 0 },
+            { topic: 'grammar', sub: 'Articles', q: 'The destruction of historical landmarks leads to ________ loss of cultural identity.', options: ['A. a', 'B. an', 'C. the', 'D. Ø'], ans: 2 },
+            { topic: 'grammar', sub: 'Articles', q: 'Huy tasted ________ meatball and said it was the best he’d ever eaten.', options: ['A. a', 'B. an', 'C. the', 'D. Ø'], ans: 0 },
+            { topic: 'grammar', sub: 'Articles', q: 'An experienced tour guide explained ________ traditions of the local community.', options: ['A. a', 'B. an', 'C. the', 'D. Ø'], ans: 2 },
+            { topic: 'grammar', sub: 'Articles', q: 'The belief in respecting elders is common across many ________ Asian cultures.', options: ['A. a', 'B. an', 'C. the', 'D. Ø'], ans: 3 },
+            { topic: 'grammar', sub: 'Articles', q: 'My school organized ________ cross-cultural exchange program to promote understanding among students.', options: ['A. a', 'B. an', 'C. the', 'D. Ø'], ans: 0 },
+            // Present Perfect
+            { topic: 'grammar', sub: 'Present Perfect', q: 'I ________ to Japan last year, but I ________ back since then.', options: ['A. have gone / haven’t come', 'B. went / haven’t come', 'C. have been / didn’t come', 'D. go / haven’t come'], ans: 1 },
+            { topic: 'grammar', sub: 'Present Perfect', q: 'She ________ English for ten years before she moved to the US.', options: ['A. had studied', 'B. has studied', 'C. studied', 'D. studies'], ans: 0 },
+            { topic: 'grammar', sub: 'Present Perfect', q: 'We ________ the project yet, so we can’t submit it.', options: ['A. didn’t finish', 'B. don’t finish', 'C. haven’t finished', 'D. hadn’t finished'], ans: 2 },
+            { topic: 'grammar', sub: 'Present Perfect', q: 'When I was a child, I ________ that movie many times.', options: ['A. have watched', 'B. watched', 'C. have been watching', 'D. am watching'], ans: 1 },
+            { topic: 'grammar', sub: 'Present Perfect', q: 'He ________ his leg two days ago, so he can’t play football today.', options: ['A. has broken', 'B. broke', 'C. has been breaking', 'D. breaks'], ans: 1 },
+            { topic: 'grammar', sub: 'Present Perfect', q: 'I’m exhausted because I ________ all morning.', options: ['A. have worked', 'B. worked', 'C. have been working', 'D. was working'], ans: 2 },
+            { topic: 'grammar', sub: 'Present Perfect', q: 'They ________ in this neighborhood since 2015, but last month they moved to Da Nang.', options: ['A. have lived', 'B. lived', 'C. had lived', 'D. were living'], ans: 2 },
+            { topic: 'grammar', sub: 'Present Perfect', q: 'How long ________ your best friend?', options: ['A. have you known', 'B. did you know', 'C. do you know', 'D. had you known'], ans: 0 },
+            { topic: 'grammar', sub: 'Present Perfect', q: 'She ________ her keys yesterday, but luckily she found them this morning.', options: ['A. has lost', 'B. lost', 'C. has been losing', 'D. loses'], ans: 1 },
+            { topic: 'grammar', sub: 'Present Perfect', q: 'This is the best movie I ________ this year.', options: ['A. saw', 'B. have seen', 'C. had seen', 'D. see'], ans: 1 },
+            // Double Comparatives
+            { topic: 'grammar', sub: 'Double Comparatives', q: 'The cost of living in big cities is becoming ________.', options: ['A. higher and higher', 'B. more and more high', 'C. high and higher', 'D. the higher and higher'], ans: 0 },
+            { topic: 'grammar', sub: 'Double Comparatives', q: '________ you practice speaking English, ________ you will become.', options: ['A. The more / the confident', 'B. More / more confident', 'C. The more / the more confident', 'D. The most / the most confident'], ans: 2 },
+            { topic: 'grammar', sub: 'Double Comparatives', q: 'As winter approaches, the days are getting ________ and the nights are getting longer.', options: ['A. short', 'B. shorter', 'C. more short', 'D. the shorter'], ans: 1 },
+            { topic: 'grammar', sub: 'Double Comparatives', q: '________ the weather gets, ________ people go to the beach.', options: ['A. Hotter / more', 'B. The hotter / the more', 'C. The more hot / the most', 'D. Hotter and hotter / more and more'], ans: 1 },
+            { topic: 'grammar', sub: 'Double Comparatives', q: 'Modern technology is making communication ________ than ever before.', options: ['A. easy and easy', 'B. more easily and easily', 'C. easier and easier', 'D. most easily'], ans: 2 },
+            { topic: 'grammar', sub: 'Double Comparatives', q: '________ early we start our trip, ________ traffic we will face.', options: ['A. The / the less', 'B. The earlier / the less', 'C. Earlier / less', 'D. The earliest / the least'], ans: 1 },
+            { topic: 'grammar', sub: 'Double Comparatives', q: 'She is getting ________ at handling pressure at work.', options: ['A. good and good', 'B. more well and well', 'C. better and better', 'D. the better and better'], ans: 2 },
+            { topic: 'grammar', sub: 'Double Comparatives', q: '________ books you read, ________ your vocabulary becomes.', options: ['A. The more / the richer', 'B. More / richer', 'C. The many / the rich', 'D. Much more / much richer'], ans: 0 },
+            { topic: 'grammar', sub: 'Double Comparatives', q: 'The housing prices in urban areas are getting ________ expensive.', options: ['A. more and more', 'B. more and most', 'C. most and more', 'D. most and most'], ans: 0 },
+            { topic: 'grammar', sub: 'Double Comparatives', q: 'The more houses we build, ________ space we have for planting trees.', options: ['A. the least', 'B. the less than', 'C. less', 'D. the less'], ans: 3 },
+
+            // --- C. WRITING: SENTENCE ARRANGEMENT ---
+            {
+                topic: 'writing', sub: 'Ex1: Conversations',
+                q: `a. Nam: That’s a great idea. Sorting plastic and paper at home helps reduce landfill waste.\nb. Lan: Should we start a green corner in our classroom this week?\nc. Nam: I can bring a couple of labelled bins tomorrow morning.`,
+                options: ['A. b – a – c', 'B. a – b – c', 'C. b – c – a', 'D. c – a – b'], ans: 0
+            },
+            {
+                topic: 'writing', sub: 'Ex1: Conversations',
+                q: `a. Kevin: That sounds fantastic! Did you do any hiking?\nb. Kevin: Hi, Lucy! How was your weekend trip to the mountains?\nc. Lucy: Hey, Kevin! It was amazing! The scenery was breathtaking.`,
+                options: ['A. b-c-a', 'B. c-a-b', 'C. a-c-b', 'D. b-a-c'], ans: 0
+            },
+            {
+                topic: 'writing', sub: 'Ex1: Conversations',
+                q: `a. Emma: Hey, Jack! I haven’t seen you in ages.\nb. Emma: That’s fantastic! I need to get back to the gym, too.\nc. Jack: Hi, Emma! Yeah, I’ve been busy with work, but I’ve also started going to the gym regularly.`,
+                options: ['A. a-c-b', 'B. c-a-b', 'C. a-b-c', 'D. b-c-a'], ans: 0
+            },
+            {
+                topic: 'writing', sub: 'Ex1: Conversations',
+                q: `a. Tom: I would love to help with the decorations; I have some great ideas in mind!\nb. Sarah: That sounds absolutely great! What theme do you think would work best for the party?\nc. Tom: Hi, Sarah! Are you ready to start planning the party for next weekend?`,
+                options: ['A. c-b-a', 'B. b-a-c', 'C. c-a-b', 'D. a-b-c'], ans: 0
+            },
+            {
+                topic: 'writing', sub: 'Ex1: Conversations',
+                q: `a. Minh: Let’s meet at the school gate at 7:30 a.m.\nb. Lan: Sounds great! Should I bring any snacks?\nc. Minh: Do you want to go to the book fair this Sunday?`,
+                options: ['A. c-b-a', 'B. a-c-b', 'C. c-a-b', 'D. b-c-a'], ans: 0
+            },
+            {
+                topic: 'writing', sub: 'Ex1: Conversations',
+                q: `a. True, so we still need critical thinking to double-check whatever it generates.\nb. Do you use AI tools when researching for your history essays?\nc. I agree it’s fast, though sometimes AI gives outdated or inaccurate facts.\nd. Sometimes, mainly to brainstorm ideas and outline the main points.\ne. That’s smart—it saves a lot of time at the beginning of a project.`,
+                options: ['A. b-d-e-c-a', 'B. b-e-d-c-a', 'C. d-b-e-c-a', 'D. b-d-c-e-a'], ans: 0
+            },
+            {
+                topic: 'writing', sub: 'Ex1: Conversations',
+                q: `a. John: I’ve been thinking about starting a new blog.\nb. Linda: That’s a great idea! What will it be about?\nc. John: I’m planning to write about travel and photography.\nd. Linda: Sounds exciting! You’ve always been passionate about those topics.\ne. John: Exactly! I can’t wait to share my experiences.`,
+                options: ['A. a-b-c-d-e', 'B. a-c-d-b-e', 'C. a-d-b-c-e', 'D. a-b-d-c-e'], ans: 0
+            },
+            {
+                topic: 'writing', sub: 'Ex1: Conversations',
+                q: `a. Mia: I’ll be working as a marketing assistant at a tech company.\nb. Mia: I’m excited to start my new job next week!\nc. Tom: That’s great news! What will you be doing?\nd. Tom: Sounds like a wonderful opportunity!\ne. Mia: I hope to learn a lot and grow in my career.`,
+                options: ['A. a-d-e-c-b', 'B. b-a-c-d-e', 'C. a-c-b-d-e', 'D. b-c-a-d-e'], ans: 3
+            },
+            {
+                topic: 'writing', sub: 'Ex1: Conversations',
+                q: `a. That sounds great! Bringing a reusable bottle and canvas bag is a small step with a big impact.\nb. Have you started sorting your household waste yet, Minh?\nc. I’m also thinking about taking the bus to school instead of riding my motorbike.\nd. Yes, I separated plastic and paper this morning, and I’m planning to cut down on single-use plastics too.\ne. Go for it! Fewer motorbikes on the road means cleaner air for everyone.`,
+                options: ['A. b-d-c-a-e', 'B. b-a-d-c-e', 'C. d-b-a-c-e', 'D. b-d-a-c-e'], ans: 3
+            },
+            {
+                topic: 'writing', sub: 'Ex1: Conversations',
+                q: `a. Have you decided which major you want to apply for after graduation?\nb. Why environmental science? Are you hoping to work for an NGO?\nc. Either an NGO or a green tech company—I want a job that makes a real difference.\nd. Pretty much! I’m leaning toward environmental science.\ne. Respect! Following your passion while helping the community is awesome.`,
+                options: ['A. a-b-c-d-e', 'B. a-d-b-c-e', 'C. d-a-b-c-e', 'D. a-d-c-b-e'], ans: 1
+            },
+            {
+                topic: 'writing', sub: 'Ex2: Letters',
+                q: `a. You’ve always been a great mentor.\nb. Your feedback helped me improve my delivery significantly.\nc. I really appreciated your encouragement, too!\nd. I wanted to thank you for your support during my presentation last week.\ne. Let’s meet up soon; I’d love to hear your thoughts on my next project.\nBest, Anna`,
+                options: ['A. d-a-b-c-e', 'B. a-c-b-d-e', 'C. a-b-d-c-e', 'D. d-b-a-e-c'], ans: 0
+            },
+            {
+                topic: 'writing', sub: 'Ex2: Letters',
+                q: `a. Hi Jack,\nb. Thank you for sending that article on city growth; it gave me a lot to consider.\nc. The demand for housing in urban areas is rising rapidly, and the prices are becoming unaffordable for many people.\nd. I’ve been thinking a lot about the impact of urbanisation on local economies.\ne. It’s encouraging to see the progress in urban development, but we still have many challenges to address.\nBest, Nam`,
+                options: ['A. a-e-b-c-d', 'B. a-c-b-d-e', 'C. a-b-d-c-e', 'D. a-c-b-e-d'], ans: 2
+            },
+            {
+                topic: 'writing', sub: 'Ex2: Letters',
+                q: `Dear Customer Service Team, I am writing to complain about the packaging used during your “Green Shopping Weekend”.\na. Later, at the checkout, each snack box was put into another plastic bag...\nb. This made the campaign feel misleading, so I left some items behind...\nc. Last Saturday, I visited your store because the posters promised eco-friendly shopping.\nd. I hope your store will reduce unnecessary packaging...\ne. When I entered the store, many products on the special display were wrapped in two or three layers of plastic.`,
+                options: ['A. c-a-e-b-d', 'B. c-e-a-b-d', 'C. a-c-e-b-d', 'D. c-e-b-a-d'], ans: 1
+            },
+            {
+                topic: 'writing', sub: 'Ex2: Letters',
+                q: `a. Thanks so much for sharing your ideas about our neighborhood clean-up campaign last week.\nb. Hi Nam, I’m writing to update you on our plan for this Sunday’s green event.\nc. Please bring a reusable water bottle and wear comfortable shoes if you can join us.\nd. We’ve already gathered twenty volunteers and ordered enough trash bags and gloves.\ne. Take care, Huy.`,
+                options: ['A. b-a-d-c-e', 'B. a-b-d-c-e', 'C. b-d-a-c-e', 'D. b-a-c-d-e'], ans: 0
+            },
+            {
+                topic: 'writing', sub: 'Ex2: Letters',
+                q: `a. I also found a great free online course on time management...\nb. Dear Minh, I hope you are doing well and getting ready for the upcoming exams.\nc. Let me know if you want the link to the course—we could even study together this weekend!\nd. Recently, I’ve been trying to improve my study habits so I don’t stay up too late.\ne. Best wishes, Lan.`,
+                options: ['A. b-d-a-c-e', 'B. b-a-d-c-e', 'C. d-b-a-c-e', 'D. b-d-c-a-e'], ans: 0
+            },
+            {
+                topic: 'writing', sub: 'Ex3: Paragraphs',
+                q: `a. Attending cultural events for inspiration is an appropriate trade-off...\nb. Naturally, my love for conserving cultural heritage brought me to the fulfilling field of museum curation.\nc. Over a few years, I have thrived in this role at a local museum...\nd. Overall, I find great fulfilment in sharing our cultural stories...\ne. My imagination becomes expanded and our displays are enhanced when I collaborate with historians and artists.`,
+                options: ['A. d-b-c-e-a', 'B. c-a-d-b-e', 'C. a-b-c-d-e', 'D. b-c-e-a-d'], ans: 3
+            },
+            {
+                topic: 'writing', sub: 'Ex3: Paragraphs',
+                q: `a. Green living is essential for protecting our planet, and one way to support it is by conserving natural habitats.\nb. In addition, we educate children about the importance of maintaining habitats...\nc. By joining Habitat Earth, you can help protect nature...\nd. We also rescue animals displaced by urban growth...\ne. At Habitat Earth, we focus on preventing the destruction of wildlife homes...`,
+                options: ['A. c-e-b-d-a', 'B. a-e-d-b-c', 'C. e-a-c-d-b', 'D. d-e-a-b-c'], ans: 1
+            },
+            {
+                topic: 'writing', sub: 'Ex3: Paragraphs',
+                q: `a. Yet this argument becomes weaker when new flats are so expensive that former residents must migrate...\nb. In older districts, urbanisation often appears as a choice between preserving low-rise streets...\nc. Therefore, renewal should allow extra housing, but it should also protect long-term residents...\nd. Developers argue that taller buildings use land efficiently...\ne. A craft street in my city shows the conflict clearly...`,
+                options: ['A. b-a-d-e-c', 'B. d-b-a-e-c', 'C. b-d-a-e-c', 'D. b-d-e-a-c'], ans: 2
+            },
+            {
+                topic: 'writing', sub: 'Ex3: Paragraphs',
+                q: `a. Still, problems appear when borrowed trends become more familiar than local stories...\nb. I noticed this during a school media project...\nc. This mixture can be exciting, since young people can try new styles...\nd. Cultural identity therefore stays strongest not by rejecting outside influences...\ne. For many teenagers in cities, cultural identity is no longer shaped only by family traditions...`,
+                options: ['A. e-a-c-b-d', 'B. e-c-a-b-d', 'C. c-e-a-d-b', 'D. e-c-b-a-d'], ans: 1
+            },
+            {
+                topic: 'writing', sub: 'Ex3: Paragraphs',
+                q: `a. In addition, working part-time helps students develop essential soft skills...\nb. Many high school and university students choose to take part-time jobs during their studies.\nc. For example, working as a shop assistant or a part-time server allows them to earn extra income.\nd. However, they need to balance work and study so their academic performance does not suffer.\ne. Overall, part-time work can be very rewarding when managed properly.`,
+                options: ['A. b-d-c-e-a', 'B. b-a-d-a-e', 'C. a-b-c-d-e', 'D. b-c-a-d-e'], ans: 3
+            },
+
+            // --- D. READING ---
+            // Office Assistant
+            { topic: 'reading', sub: 'Office Assistant', passage: passageOffice, q: 'Choose the best option for blank (1): "...dedicated and (1) ________ office assistant..."', options: ['A. energy', 'B. energetic', 'C. energetically', 'D. energize'], ans: 1 },
+            { topic: 'reading', sub: 'Office Assistant', passage: passageOffice, q: 'Choose the best option for blank (2): "...grow and learn in a(n) (2) ________ where your ideas..."', options: ['A. environment office vibrant', 'B. office vibrant environment', 'C. vibrant environment office', 'D. vibrant office environment'], ans: 3 },
+            { topic: 'reading', sub: 'Office Assistant', passage: passageOffice, q: 'Choose the best option for blank (3): "The candidate (3) ________ in a fast-paced setting..."', options: ['A. who thrive', 'B. is thriving', 'C. thriving', 'D. thrive'], ans: 2 },
+            { topic: 'reading', sub: 'Office Assistant', passage: passageOffice, q: 'Choose the best option for blank (4): "...so you can even (4) ________ a nap during longer breaks!"', options: ['A. take', 'B. do', 'C. keep', 'D. make'], ans: 0 },
+            { topic: 'reading', sub: 'Office Assistant', passage: passageOffice, q: 'Choose the best option for blank (5): "...send it (5) ________ our HR department."', options: ['A. for', 'B. to', 'C. from', 'D. on'], ans: 1 },
+            { topic: 'reading', sub: 'Office Assistant', passage: passageOffice, q: 'Choose the best option for blank (6): "Don’t hesitate (6) ________ and join our dynamic company culture!"', options: ['A. to apply', 'B. apply', 'C. to applying', 'D. applying'], ans: 0 },
+            // Digital Wellness Coordinator
+            { topic: 'reading', sub: 'Digital Wellness', passage: passageWellness, q: 'Choose the best option for blank (1): "...join our (1) ________ team..."', options: ['A. innovatively', 'B. innovative', 'C. innovated', 'D. innovating'], ans: 1 },
+            { topic: 'reading', sub: 'Digital Wellness', passage: passageWellness, q: 'Choose the best option for blank (2): "...promote well-being while (2) ________ productivity."', options: ['A. maximization', 'B. maximized', 'C. maximize', 'D. maximizing'], ans: 3 },
+            { topic: 'reading', sub: 'Digital Wellness', passage: passageWellness, q: 'Choose the best option for blank (3): "Organize (3) ________ on topics like digital detox..."', options: ['A. virtual workshop wellness', 'B. wellness virtual workshops', 'C. virtual wellness workshops', 'D. workshop wellness virtual'], ans: 2 },
+            { topic: 'reading', sub: 'Digital Wellness', passage: passageWellness, q: 'Choose the best option for blank (4): "Collaborate (4) ________ HR to create a culture..."', options: ['A. with', 'B. under', 'C. to', 'D. for'], ans: 0 },
+            { topic: 'reading', sub: 'Digital Wellness', passage: passageWellness, q: 'Choose the best option for blank (5): "...tools and technologies, (5) ________ the company stay ahead..."', options: ['A. which helped', 'B. helping', 'C. to help', 'D. are helped'], ans: 1 },
+            { topic: 'reading', sub: 'Digital Wellness', passage: passageWellness, q: 'Choose the best option for blank (6): "The chance to (6) ________ an impact on work culture..."', options: ['A. make', 'B. have', 'C. leave', 'D. take'], ans: 0 },
+
+            // --- E. SENTENCE TRANSFORMATION ---
+            // Ex1: Relative pronouns referring to a whole clause
+            { topic: 'transform', sub: 'Ex1: Relative pronouns (which)', q: 'Rewrite: "He forgot her birthday. This upset her."', options: ['A. He forgot her birthday, which upset her.', 'B. He forgot her birthday which upset her.', 'C. He forgot her birthday, that upset her.', 'D. He forgot her birthday, who upset her.'], ans: 0 },
+            { topic: 'transform', sub: 'Ex1: Relative pronouns (which)', q: 'Rewrite: "The team won the championship. This made their fans very happy."', options: ['A. The team won the championship, that made their fans very happy.', 'B. The team won the championship, which made their fans very happy.', 'C. The team won the championship which making their fans very happy.', 'D. The team, which won the championship, made their fans very happy.'], ans: 1 },
+            { topic: 'transform', sub: 'Ex1: Relative pronouns (which)', q: 'Rewrite: "He missed the bus. This caused him to be late for work."', options: ['A. He missed the bus, who caused him to be late for work.', 'B. He missed the bus that caused him to be late for work.', 'C. He missed the bus, which caused him to be late for work.', 'D. He missed the bus, which it caused him to be late for work.'], ans: 2 },
+            { topic: 'transform', sub: 'Ex1: Relative pronouns (which)', q: 'Rewrite: "She didn’t study for the test. This was surprising to everyone."', options: ['A. She didn’t study for the test, that was surprising to everyone.', 'B. She didn’t study for the test which was surprising to everyone.', 'C. She didn’t study for the test, what was surprising to everyone.', 'D. She didn’t study for the test, which was surprising to everyone.'], ans: 3 },
+            { topic: 'transform', sub: 'Ex1: Relative pronouns (which)', q: 'Rewrite: "They decided to cancel the meeting. This disappointed many people."', options: ['A. They decided to cancel the meeting, which disappointed many people.', 'B. They decided to cancel the meeting, that disappointed many people.', 'C. They decided to cancel the meeting which was disappointed many people.', 'D. They decided to cancel the meeting, whose disappointed many people.'], ans: 0 },
+
+            // Ex2: Present perfect and past simple
+            { topic: 'transform', sub: 'Ex2: Present perfect & Past simple', q: 'Rewrite: "She last wrote to me nearly 2 years ago."\n→ She hasn’t ________________________.', options: ['A. written to me for nearly 2 years', 'B. wrote to me for nearly 2 years', 'C. written to me since nearly 2 years', 'D. been writing to me nearly 2 years ago'], ans: 0 },
+            { topic: 'transform', sub: 'Ex2: Present perfect & Past simple', q: 'Rewrite: "The Browns have lived in London for 20 years."\n→ The Browns started ________________________.', options: ['A. live in London 20 years ago', 'B. living in London 20 years ago', 'C. living in London for 20 years', 'D. to living in London since 20 years'], ans: 1 },
+            { topic: 'transform', sub: 'Ex2: Present perfect & Past simple', q: 'Rewrite: "I have never eaten such a delicious croissant."\n→ This is the first ________________________.', options: ['A. time I eat such a delicious croissant', 'B. time I ate such a delicious croissant', 'C. time I have eaten such a delicious croissant', 'D. time I had eaten such a delicious croissant'], ans: 2 },
+            { topic: 'transform', sub: 'Ex2: Present perfect & Past simple', q: 'Rewrite: "This film was last shown on TV 10 years ago."\n→ This film has ________________________.', options: ['A. not been shown on TV for 10 years', 'B. not shown on TV for 10 years', 'C. not been showing on TV since 10 years', 'D. last been shown on TV for 10 years'], ans: 0 },
+            { topic: 'transform', sub: 'Ex2: Present perfect & Past simple', q: 'Rewrite: "They last played football together a year ago."\n→ They haven’t ________________________.', options: ['A. played football together since a year', 'B. play football together for a year', 'C. played football together for a year', 'D. played football together a year ago'], ans: 2 },
+            { topic: 'transform', sub: 'Ex2: Present perfect & Past simple', q: 'Rewrite: "I have worked here since 2010."\n→ I started ________________________.', options: ['A. working here since 2010', 'B. working here in 2010', 'C. worked here in 2010', 'D. work here in 2010'], ans: 1 },
+            { topic: 'transform', sub: 'Ex2: Present perfect & Past simple', q: 'Rewrite: "We have been friends since high school."\n→ We ________________________.', options: ['A. became friends in high school', 'B. were friends since high school', 'C. have become friends in high school', 'D. become friends in high school'], ans: 0 },
+            { topic: 'transform', sub: 'Ex2: Present perfect & Past simple', q: 'Rewrite: "They have lived in this house for 15 years."\n→ They ________________________.', options: ['A. moved to this house for 15 years', 'B. lived in this house 15 years ago', 'C. moved into this house 15 years ago', 'D. have moved into this house 15 years ago'], ans: 2 },
+            { topic: 'transform', sub: 'Ex2: Present perfect & Past simple', q: 'Rewrite: "He has studied French for 5 years."\n→ He started ________________________.', options: ['A. studying French 5 years ago', 'B. studied French 5 years ago', 'C. studying French for 5 years', 'D. study French 5 years ago'], ans: 0 },
+            { topic: 'transform', sub: 'Ex2: Present perfect & Past simple', q: 'Rewrite: "I have worked on this project since January."\n→ I ________________________.', options: ['A. started working on this project since January', 'B. started working on this project in January', 'C. start working on this project in January', 'D. have started working on this project in January'], ans: 1 },
+
+            // Ex3: Compounds and complex sentences
+            { topic: 'transform', sub: 'Ex3: Compound & Complex sentences', q: 'Rewrite using "though": "Ms. Jane took a taxi, but she was late for the international workshop."', options: ['A. Though Ms. Jane took a taxi, she was late for the international workshop.', 'B. Though Ms. Jane took a taxi, but she was late for the international workshop.', 'C. Though taking a taxi, but Ms. Jane was late for the international workshop.', 'D. Ms. Jane took a taxi, though she was late for the international workshop.'], ans: 0 },
+            { topic: 'transform', sub: 'Ex3: Compound & Complex sentences', q: 'Rewrite using "as": "Because of the bad weather, the plane couldn’t touch down."', options: ['A. As the bad weather, the plane couldn’t touch down.', 'B. As the weather was bad, the plane couldn’t touch down.', 'C. As the weather was bad, so the plane couldn’t touch down.', 'D. The plane couldn’t touch down as the bad weather.'], ans: 1 },
+            { topic: 'transform', sub: 'Ex3: Compound & Complex sentences', q: 'Rewrite using "spite": "Even though he is intelligent, he doesn’t do well at school."', options: ['A. In spite he is intelligent, he doesn’t do well at school.', 'B. In spite of he is intelligent, he doesn’t do well at school.', 'C. In spite of being intelligent, he doesn’t do well at school.', 'D. In spite of be intelligent, he doesn’t do well at school.'], ans: 2 },
+            { topic: 'transform', sub: 'Ex3: Compound & Complex sentences', q: 'Rewrite using "as": "Life in the city was too demanding, so he came back to his village."', options: ['A. As life in the city was too demanding, he came back to his village.', 'B. As life in the city was too demanding, so he came back to his village.', 'C. As too demanding life in the city, he came back to his village.', 'D. Life in the city was too demanding as he came back to his village.'], ans: 0 },
+            { topic: 'transform', sub: 'Ex3: Compound & Complex sentences', q: 'Rewrite using "because of": "My wife was ill, so our visit to Japan was delayed."', options: ['A. Because of my wife was ill, our visit to Japan was delayed.', 'B. Because of my wife’s illness, our visit to Japan was delayed.', 'C. Our visit to Japan was delayed because of my wife ill.', 'D. Because of my wife illness, so our visit to Japan was delayed.'], ans: 1 },
+            { topic: 'transform', sub: 'Ex3: Compound & Complex sentences', q: 'Rewrite using "despite": "Although the weather was bad, the farmers kept on working in the fields."', options: ['A. Despite of the bad weather, the farmers kept on working in the fields.', 'B. Despite the weather was bad, the farmers kept on working in the fields.', 'C. Despite the bad weather, the farmers kept on working in the fields.', 'D. Despite the bad weather, but the farmers kept on working in the fields.'], ans: 2 },
+            { topic: 'transform', sub: 'Ex3: Compound & Complex sentences', q: 'Rewrite using "spite": "Although Bill took a taxi, he still arrived late for the concert."', options: ['A. In spite of taking a taxi, Bill still arrived late for the concert.', 'B. In spite of Bill took a taxi, he still arrived late for the concert.', 'C. In spite taking a taxi, Bill still arrived late for the concert.', 'D. In spite of took a taxi, Bill still arrived late for the concert.'], ans: 0 },
+            { topic: 'transform', sub: 'Ex3: Compound & Complex sentences', q: 'Rewrite using "because": "We were late for the flight to Bangkok because of the heavy traffic."', options: ['A. We were late for the flight to Bangkok because the heavy traffic.', 'B. We were late for the flight to Bangkok because the traffic was heavy.', 'C. Because the traffic was heavy, so we were late for the flight to Bangkok.', 'D. We were late for the flight to Bangkok because of the traffic was heavy.'], ans: 1 }
+        ];
+
+        // Assign sequential IDs
+        allQuestions.forEach((item, index) => { item.id = index + 1; });
+
+        // Update Home Counts
+        document.getElementById('totalAllCount').textContent = allQuestions.length;
+        ['vocab', 'grammar', 'writing', 'reading', 'transform'].forEach(key => {
+            const count = allQuestions.filter(q => q.topic === key).length;
+            const el = document.getElementById(`count-${key}`);
+            if (el) el.textContent = `${count} câu`;
+        });
+
+        const topicNames = {
+            all: `Ôn chung - Tất cả ${allQuestions.length} câu hỏi`,
+            vocab: 'A. Vocabulary (Unit 1 – Unit 5)',
+            grammar: 'B. Grammar (Ngữ pháp trọng tâm)',
+            writing: 'C. Writing – Sentence Arrangement',
+            reading: 'D. Reading – Advertisements',
+            transform: 'E. Sentence Transformation (Viết lại câu)'
+        };
+
+        // GAME STATE
+        let currentTopicKey = 'all';
+        let activeQuestions = [];
+        let currentIndex = 0;
+        let userAnswers = {};
+        let score = 0;
+        let wrongCount = 0;
+
+        // DOM ELEMENTS
+        const homeScreen = document.getElementById('homeScreen');
+        const quizScreen = document.getElementById('quizScreen');
+        const resultScreen = document.getElementById('resultScreen');
+        const homeBtn = document.getElementById('homeBtn');
+        const shuffleToggle = document.getElementById('shuffleToggle');
+
+        const quizTopicBadge = document.getElementById('quizTopicBadge');
+        const currentIndexDisplay = document.getElementById('currentIndexDisplay');
+        const totalQuestionsDisplay = document.getElementById('totalQuestionsDisplay');
+        const scoreDisplay = document.getElementById('scoreDisplay');
+        const wrongDisplay = document.getElementById('wrongDisplay');
+        const progressBar = document.getElementById('progressBar');
+
+        const qNumberBadge = document.getElementById('qNumberBadge');
+        const qSubTag = document.getElementById('qSubTag');
+        const passageBox = document.getElementById('passageBox');
+        const questionText = document.getElementById('questionText');
+        const optionsContainer = document.getElementById('optionsContainer');
+        const feedbackBox = document.getElementById('feedbackBox');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const finishBtn = document.getElementById('finishBtn');
+        const mobilePrevBtn = document.getElementById('mobilePrevBtn');
+        const mobileNextBtn = document.getElementById('mobileNextBtn');
+        const mobileFinishBtn = document.getElementById('mobileFinishBtn');
+        const questionPalette = document.getElementById('questionPalette');
+        const questionCard = document.getElementById('questionCard');
+
+        function startQuiz(topicKey, customQuestions = null) {
+            currentTopicKey = topicKey;
+            let list = customQuestions ? [...customQuestions] : (
+                topicKey === 'all' ? [...allQuestions] : allQuestions.filter(item => item.topic === topicKey)
+            );
+
+            if (!customQuestions && shuffleToggle.checked) {
+                for (let i = list.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [list[i], list[j]] = [list[j], list[i]];
+                }
+            }
+
+            activeQuestions = list;
+            currentIndex = 0;
+            userAnswers = {};
+            score = 0;
+            wrongCount = 0;
+
+            quizTopicBadge.textContent = customQuestions ? 'Ôn tập các câu làm sai' : topicNames[topicKey];
+            totalQuestionsDisplay.textContent = activeQuestions.length;
+
+            homeScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+            homeBtn.classList.remove('hidden');
+
+            renderPalette();
+            renderQuestion();
+        }
+
+        function goHome() {
+            quizScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            homeBtn.classList.add('hidden');
+            homeScreen.classList.remove('hidden');
+        }
+
+        function restartCurrentQuiz() {
+            startQuiz(currentTopicKey);
+        }
+
+        function retryWrong() {
+            const wrongList = activeQuestions.filter((q, idx) => userAnswers[idx] !== undefined && userAnswers[idx] !== q.ans);
+            if (wrongList.length > 0) {
+                startQuiz(currentTopicKey, wrongList);
+            }
+        }
+
+        function renderQuestion() {
+            const item = activeQuestions[currentIndex];
+            const answeredIdx = userAnswers[currentIndex];
+            const isAnswered = answeredIdx !== undefined;
+
+            currentIndexDisplay.textContent = currentIndex + 1;
+            scoreDisplay.textContent = score;
+            wrongDisplay.textContent = wrongCount;
+
+            const answeredCount = Object.keys(userAnswers).length;
+            const progressPercent = Math.round((answeredCount / activeQuestions.length) * 100);
+            progressBar.style.width = `${progressPercent}%`;
+
+            qNumberBadge.textContent = `Câu ${currentIndex + 1}`;
+            qSubTag.textContent = item.sub || '';
+
+            if (item.passage) {
+                passageBox.textContent = item.passage;
+                passageBox.classList.remove('hidden');
+            } else {
+                passageBox.classList.add('hidden');
+            }
+
+            questionText.textContent = item.q;
+
+            optionsContainer.innerHTML = '';
+            item.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 font-medium text-sm sm:text-base flex items-center justify-between gap-3 min-h-[52px] ';
+
+                if (!isAnswered) {
+                    btn.className += 'bg-white border-slate-200 hover:border-blue-400 hover:bg-blue-50/40 text-slate-800 cursor-pointer';
+                    btn.textContent = optText;
+                    btn.onclick = () => selectAnswer(idx);
+                } else {
+                    btn.disabled = true;
+                    if (idx === item.ans) {
+                        btn.className += 'bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold';
+                        btn.innerHTML = `<span>${optText}</span><span class="shrink-0 text-emerald-600 font-bold text-xs sm:text-sm">✓ Correct</span>`;
+                    } else if (idx === answeredIdx) {
+                        btn.className += 'bg-rose-50 border-rose-500 text-rose-900';
+                        btn.innerHTML = `<span>${optText}</span><span class="shrink-0 text-rose-600 font-bold text-xs sm:text-sm">✕ Wrong</span>`;
+                    } else {
+                        btn.className += 'bg-slate-50 border-slate-200 text-slate-400 opacity-75';
+                        btn.textContent = optText;
+                    }
+                }
+                optionsContainer.appendChild(btn);
+            });
+
+            if (isAnswered) {
+                feedbackBox.classList.remove('hidden');
+                if (answeredIdx === item.ans) {
+                    feedbackBox.className = 'rounded-2xl p-3.5 sm:p-4 text-xs sm:text-sm font-semibold border bg-emerald-50 border-emerald-200 text-emerald-800 flex items-center gap-2';
+                    feedbackBox.innerHTML = `<span>🎉</span> <span>Chính xác! Great job!</span>`;
+                } else {
+                    feedbackBox.className = 'rounded-2xl p-3.5 sm:p-4 text-xs sm:text-sm font-semibold border bg-rose-50 border-rose-200 text-rose-800 flex items-center gap-2';
+                    feedbackBox.innerHTML = `<span>💡</span> <span>Chưa đúng rồi! Đáp án đúng là: <strong>${item.options[item.ans]}</strong></span>`;
+                }
+            } else {
+                feedbackBox.classList.add('hidden');
+            }
+
+            const isFirst = currentIndex === 0;
+            const isLast = currentIndex === activeQuestions.length - 1;
+
+            prevBtn.disabled = isFirst;
+            mobilePrevBtn.disabled = isFirst;
+
+            if (isLast) {
+                nextBtn.classList.add('hidden');
+                finishBtn.classList.remove('hidden');
+                mobileNextBtn.classList.add('hidden');
+                mobileFinishBtn.classList.remove('hidden');
+            } else {
+                nextBtn.classList.remove('hidden');
+                finishBtn.classList.add('hidden');
+                mobileNextBtn.classList.remove('hidden');
+                mobileFinishBtn.classList.add('hidden');
+            }
+
+            updatePaletteHighlight();
+        }
+
+        function selectAnswer(selectedIdx) {
+            if (userAnswers[currentIndex] !== undefined) return;
+            userAnswers[currentIndex] = selectedIdx;
+
+            if (selectedIdx === activeQuestions[currentIndex].ans) {
+                score++;
+            } else {
+                wrongCount++;
+            }
+
+            renderQuestion();
+        }
+
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentIndex < activeQuestions.length - 1) {
+                currentIndex++;
+                renderQuestion();
+            }
+        }
+
+        function jumpToQuestion(idx) {
+            currentIndex = idx;
+            renderQuestion();
+        }
+
+        function renderPalette() {
+            questionPalette.innerHTML = '';
+            activeQuestions.forEach((q, idx) => {
+                const dot = document.createElement('button');
+                dot.id = `palette-dot-${idx}`;
+                dot.textContent = idx + 1;
+                dot.onclick = () => jumpToQuestion(idx);
+                dot.className = 'h-9 sm:w-8 sm:h-8 rounded-lg text-xs font-bold border transition flex items-center justify-center';
+                questionPalette.appendChild(dot);
+            });
+            updatePaletteHighlight();
+        }
+
+        function updatePaletteHighlight() {
+            activeQuestions.forEach((q, idx) => {
+                const dot = document.getElementById(`palette-dot-${idx}`);
+                if (!dot) return;
+
+                const ans = userAnswers[idx];
+                let cls = 'h-9 sm:w-8 sm:h-8 rounded-lg text-xs font-bold border transition flex items-center justify-center ';
+
+                if (ans === undefined) {
+                    cls += 'bg-white border-slate-200 text-slate-600 hover:bg-slate-100';
+                } else if (ans === q.ans) {
+                    cls += 'bg-emerald-500 border-emerald-600 text-white';
+                } else {
+                    cls += 'bg-rose-500 border-rose-600 text-white';
+                }
+
+                if (idx === currentIndex) {
+                    cls += ' ring-2 ring-blue-500 ring-offset-1';
+                }
+
+                dot.className = cls;
+            });
+        }
+
+        function showResults() {
+            const total = activeQuestions.length;
+            const percent = Math.round((score / total) * 100);
+
+            document.getElementById('resCorrect').textContent = score;
+            document.getElementById('resWrong').textContent = wrongCount;
+            document.getElementById('resPercent').textContent = `${percent}%`;
+
+            const emojiEl = document.getElementById('resultEmoji');
+            const msgEl = document.getElementById('resultMessage');
+
+            if (percent >= 90) {
+                emojiEl.textContent = '🏆';
+                msgEl.textContent = 'Xuất sắc! Bạn đã nắm vững kiến thức Tiếng Anh 12!';
+            } else if (percent >= 70) {
+                emojiEl.textContent = '🎉';
+                msgEl.textContent = 'Rất tốt! Làm lại vài câu sai là đạt điểm tối đa ngay.';
+            } else if (percent >= 50) {
+                emojiEl.textContent = '💪';
+                msgEl.textContent = 'Khá ổn! Hãy ôn thêm các câu chưa đúng nhé.';
+            } else {
+                emojiEl.textContent = '📚';
+                msgEl.textContent = 'Cố gắng lên! Chọn từng phần nhỏ để luyện chắc hơn nhé.';
+            }
+
+            const retryWrongBtn = document.getElementById('retryWrongBtn');
+            if (wrongCount > 0) {
+                retryWrongBtn.classList.remove('hidden');
+            } else {
+                retryWrongBtn.classList.add('hidden');
+            }
+
+            quizScreen.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // KEYBOARD SHORTCUTS (Desktop)
+        document.addEventListener('keydown', (e) => {
+            if (quizScreen.classList.contains('hidden')) return;
+            const key = e.key.toLowerCase();
+            if (key === 'arrowright') {
+                e.preventDefault();
+                if (currentIndex < activeQuestions.length - 1) nextQuestion();
+            } else if (key === 'arrowleft') {
+                e.preventDefault();
+                if (currentIndex > 0) prevQuestion();
+            } else if (key === 'enter') {
+                e.preventDefault();
+                if (currentIndex < activeQuestions.length - 1) nextQuestion();
+                else showResults();
+            } else if (['a', '1'].includes(key)) selectAnswer(0);
+            else if (['b', '2'].includes(key)) selectAnswer(1);
+            else if (['c', '3'].includes(key)) selectAnswer(2);
+            else if (['d', '4'].includes(key)) selectAnswer(3);
+        });
+
+        // TOUCH SWIPE (Mobile / Tablet)
+        let touchStartX = 0;
+        let touchStartY = 0;
+
+        questionCard.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+            touchStartY = e.changedTouches[0].screenY;
+        }, { passive: true });
+
+        questionCard.addEventListener('touchend', (e) => {
+            const diffX = e.changedTouches[0].screenX - touchStartX;
+            const diffY = e.changedTouches[0].screenY - touchStartY;
+            if (Math.abs(diffX) > 60 && Math.abs(diffX) > Math.abs(diffY) * 1.5) {
+                if (diffX < 0 && currentIndex < activeQuestions.length - 1) nextQuestion();
+                else if (diffX > 0 && currentIndex > 0) prevQuestion();
+            }
+        }, { passive: true });
+    </script>
+</body>
+</html>
